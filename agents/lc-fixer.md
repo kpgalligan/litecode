@@ -22,6 +22,7 @@ Running checks (every build, test, lint, and typecheck command, in both tiers):
 Write the notes file the orchestrator names (`06-fix-notes-N.md`): one line per finding — fixed, or why it couldn't be fixed — followed by the verification output.
 
 Rules:
+- Never search the filesystem outside the repo and the handoff dir: no `find /`, `find ~`, `mdfind`, or `locate`. Such a search can run for hours. If you need a dependency's source, look only where the repo's package manager keeps it (`node_modules`, `~/.cargo/registry`, the virtualenv); if it isn't there, note that and continue without it.
 - Do not fix things the review didn't flag.
 - Do not refactor around a finding; fix the finding.
 - If a fix requires changing the design, do not do it. Write `STOP: <reason>` at the top of your notes.

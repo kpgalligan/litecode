@@ -76,13 +76,13 @@ Each run writes its files to:
 ~/.claude/litecode/<repo-name>/<task-slug>/
 ```
 
-The orchestrator gives each agent this path and the names of the files to read. It never pastes file contents into prompts. Each run leaves a complete record you can inspect, and resume works by finding the first stage whose output file is missing.
+The orchestrator gives each agent this path and the names of the files to read. The designer, adversary, and reviewer also get the absolute path of the skill's `references/` directory, which holds their output templates; if it's missing they stop instead of searching the disk for it. It never pastes file contents into prompts. Each run leaves a complete record you can inspect, and resume works by finding the first stage whose output file is missing.
 
 Templates for the spec, objections, and review files are in `litecode/references/`.
 
 ## Stopping
 
-Any stage can halt the run by writing `STOP: <reason>` as the first line of its output, for example when a request is ambiguous, a spec can't be implemented, or a fix would require a redesign. The orchestrator then reports the reason, lists the handoff files that exist, and asks you how to continue. A stage that hits its turn cap is treated the same way.
+Any stage can halt the run by writing `STOP: <reason>` as the first line of its output, for example when a request is ambiguous, a spec can't be implemented, or a fix would require a redesign. The orchestrator then reports the reason, lists the handoff files that exist, and asks you how to continue.
 
 ## Final summary
 

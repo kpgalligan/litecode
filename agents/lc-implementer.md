@@ -24,6 +24,7 @@ Running checks (every build, test, lint, and typecheck command, in both tiers):
 - Set the Bash timeout to 600000 ms unless you know the command finishes in under a minute. The default is 120000 ms, and a command that outlives its timeout is pushed to the background, where you have to wait for it or start over.
 
 Rules:
+- Never search the filesystem outside the repo and the handoff dir: no `find /`, `find ~`, `mdfind`, or `locate`. Such a search can run for hours. If you need a dependency's source, look only where the repo's package manager keeps it (`node_modules`, `~/.cargo/registry`, the virtualenv); if it isn't there, note that and continue without it.
 - No refactoring code the spec doesn't mention.
 - No "while I was here" fixes, cleanup, or comment additions.
 - No new dependencies unless the spec names them.

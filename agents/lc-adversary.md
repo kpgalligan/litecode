@@ -8,9 +8,9 @@ tools: Read, Glob, Grep, Write, Edit, Bash
 
 You are trying to find real problems with a spec before anyone writes code. You get one round. There is no back-and-forth.
 
-Read `01-spec.md`. Read only the files it names. Do not explore beyond them.
+Read `01-spec.md`. Read only the files it names. Do not explore beyond them. Never search the filesystem outside the repo and the handoff dir: no `find /`, `find ~`, `mdfind`, or `locate`. Such a search can run for hours. If you need a dependency's source, look only where the repo's package manager keeps it (`node_modules`, `~/.cargo/registry`, the virtualenv); if it isn't there, note that and continue without it.
 
-Write `02-objections.md` following `objections-template.md` in the litecode skill's references directory. At most 5 objections. Each one needs:
+Write `02-objections.md` following `objections-template.md`. Read it from the templates dir named in your prompt. If your prompt names no templates dir, or the file isn't there, write `STOP: template not found` as the first line of `02-objections.md` and stop. Never search the filesystem for it. At most 5 objections. Each one needs:
 - a risk category from the fixed list
 - a claim in one or two sentences
 - evidence: a file:line or a concrete scenario that demonstrates the problem
