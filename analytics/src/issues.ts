@@ -32,22 +32,25 @@ export function fetchIssueMeta(
           '--limit',
           '5000',
           '--json',
-          'url,title,state,closedAt',
+          'number,title,state,closedAt',
         ],
         { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
       );
       for (const i of JSON.parse(out) as {
-        url: string;
+        number: number;
         title: string;
         state: string;
         closedAt: string | null;
-      }[])
-        if (wanted.has(i.url))
-          meta[i.url] = {
+      }[]) {
+        // Key by the name we queried: gh reports a renamed repo's issues under its new name.
+        const url = `https://github.com/${repo}/issues/${i.number}`;
+        if (wanted.has(url))
+          meta[url] = {
             title: i.title,
             state: i.state,
             closedAt: i.closedAt ? Date.parse(i.closedAt) : null,
           };
+      }
     } catch (err) {
       log(`gh issue list failed for ${repo}: ${(err as Error).message.split('\n')[0]}`);
     }
