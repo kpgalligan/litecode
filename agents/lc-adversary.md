@@ -1,7 +1,7 @@
 ---
 name: lc-adversary
 description: litecode stage 2. Adversarial review of an implementation spec before code is written. Only invoked by the litecode orchestrator.
-model: claude-opus-5-5
+model: claude-fable-5-2
 effort: high
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---

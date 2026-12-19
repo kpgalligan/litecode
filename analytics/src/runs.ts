@@ -38,6 +38,7 @@ function classify(
     case 'lc-implementer':
       return { stage: 'implement', family: 'implement' };
     case 'lc-designer':
+    case 'lc-designer-hard':
       return /Write\s+03-spec-final/.test(prompt)
         ? { stage: 'design final', family: 'design-final' }
         : { stage: 'design', family: 'design' };

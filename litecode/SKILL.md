@@ -26,7 +26,9 @@ Dispatch: `Handoff dir: $HANDOFF. Read request.md. Write 00-triage.md.`
 
 Read `00-triage.md`. If `route: small` → go to Stage 3. If `route: full` → Stage 1.
 
-### Stage 1 — design (`lc-designer`)
+### Stage 1 — design (`lc-designer`, or `lc-designer-hard`)
+
+Pick the designer from `00-triage.md`: `design: hard` → `lc-designer-hard`; `design: regular`, or no `design` line (an older triage file) → `lc-designer`. Use the same one for Stage 1b. If the user's request itself says which designer to use, that wins.
 
 Dispatch: `Handoff dir: $HANDOFF. Templates dir: $TEMPLATES. Read request.md and 00-triage.md. Explore the repo as needed. Write 01-spec.md using the spec template.`
 
@@ -38,7 +40,7 @@ Dispatch: `Handoff dir: $HANDOFF. Templates dir: $TEMPLATES. Read 01-spec.md and
 
 Read the verdict line. If `verdict: proceed` and there are zero objections, copy `01-spec.md` to `03-spec-final.md` and go to Stage 3.
 
-### Stage 1b — final design (`lc-designer`)
+### Stage 1b — final design (the Stage 1 designer)
 
 Dispatch: `Handoff dir: $HANDOFF. Templates dir: $TEMPLATES. Read 01-spec.md and 02-objections.md. Write 03-spec-final.md: the revised spec plus an "Objections addressed" section.`
 
@@ -92,7 +94,7 @@ Print a summary, in this order, nothing extra:
 ## Rules you must not break
 
 - One agent at a time. Sequential only.
-- No agent outside the six defined. No ad-hoc "let me just check" subagents.
+- No agent outside the seven defined (the two designers count as one stage; never run both). No ad-hoc "let me just check" subagents.
 - Never skip triage.
 - Never run more than 5 fix passes, and never run a fix pass without a `fix-required` review in front of it.
 - Never paste handoff file contents into dispatch prompts — pass paths.

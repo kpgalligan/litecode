@@ -21,7 +21,7 @@ cp -r litecode ~/.claude/skills/
 cp agents/*.md ~/.claude/agents/
 ```
 
-The skill needs all six `lc-*` agents. The orchestrator refuses to dispatch any other agent.
+The skill needs all seven `lc-*` agents. The orchestrator refuses to dispatch any other agent.
 
 ## Usage
 
@@ -44,9 +44,9 @@ The skill is not for questions, explanations, or one-line edits. Ask Claude for 
 | Stage | Agent | Model / effort | Reads | Writes |
 |---|---|---|---|---|
 | 0. Triage | `lc-triage` | Sonnet, low | `request.md` | `00-triage.md` |
-| 1. Design | `lc-designer` | Opus, xhigh | request, triage, the repo | `01-spec.md` |
-| 2. Adversary | `lc-adversary` | Opus, high | spec plus the files it names | `02-objections.md` |
-| 1b. Final design | `lc-designer` | Opus, xhigh | spec, objections | `03-spec-final.md` |
+| 1. Design | `lc-designer` or `lc-designer-hard` | Opus, high or Fable, high | request, triage, the repo | `01-spec.md` |
+| 2. Adversary | `lc-adversary` | Fable, high | spec plus the files it names | `02-objections.md` |
+| 1b. Final design | same designer as stage 1 | same as stage 1 | spec, objections | `03-spec-final.md` |
 | 3. Implement | `lc-implementer` | Opus, high | final spec (or request on the small route) | code changes, `04-impl-notes.md`, `04-checks.txt` |
 | 4. Review | `lc-reviewer` | Opus, high | spec, notes, checks, `git diff` | `05-review.md` |
 | 5. Fix loop | `lc-fixer` → `lc-reviewer` | Opus, high | latest review, diff | `06-fix-notes-N.md`, `07-review-N+1.md` |
@@ -54,6 +54,7 @@ The skill is not for questions, explanations, or one-line edits. Ask Claude for 
 ### Routing and skips
 
 - **Triage always runs.** It picks the `small` route only when the task touches at most 3 files, adds no public interface, changes no migrations, config formats, or build system, and doesn't cross module boundaries. If it is unsure, it picks `full`. The small route goes straight to implementation with no spec.
+- **Triage also picks the designer.** On the full route it marks the task `design: regular` (`lc-designer`, on Opus) or `design: hard` (`lc-designer-hard`, on Fable). A task is `hard` only if it touches persisted formats, migrations, concurrency, or deletion of user data; changes a rule several modules must agree on; leaves a design decision open; or likely touches more than about 8 files across more than one area. If it is unsure, it picks `regular`, because `hard` costs several times more. You can override the choice by naming a designer in your request.
 - **The adversary can approve the spec as written.** If it returns `verdict: proceed` with no objections, the spec is copied to `03-spec-final.md` and the revision step is skipped.
 - **Review is skipped for small, green diffs.** If the diff is under 80 changed lines and every verification command passed, the run finishes without a review.
 - **Verification is scoped to the change.** The spec's Full tier lists only the gates the planned files can affect, plus any probe whose behavior the task changes. The implementer and fixer skip a Full command their edits cannot affect and record it in the checks as `SKIPPED:` with a reason, which the reviewer checks against the diff. Each check runs once per change, with its output kept in a log.
@@ -61,8 +62,8 @@ The skill is not for questions, explanations, or one-line edits. Ask Claude for 
 
 ### Agent roles
 
-- **Triage** is a router. It does a few greps, guesses which files the task touches, and picks a route.
-- **Designer** is the only agent that explores the codebase broadly. It writes a spec of at most about 150 lines covering an authoritative file list, exact interfaces, ordered steps, constraints, real verification commands, and what is out of scope. It runs read-only commands only. On its second call it accepts objections that have evidence behind them and declines the rest in one line each.
+- **Triage** is a router. It does a few greps, guesses which files the task touches, and picks a route and a designer.
+- **Designer** is the only agent that explores the codebase broadly. It writes a spec of at most about 150 lines covering an authoritative file list, exact interfaces, ordered steps, constraints, real verification commands, and what is out of scope. It runs read-only commands only. On its second call it accepts objections that have evidence behind them and declines the rest in one line each. `lc-designer-hard` does the same job on a stronger model; a run uses one designer or the other, never both.
 - **Adversary** gets one round to raise up to 5 objections against the spec. Each needs a risk category and evidence: a `file:line` or a concrete scenario. Style comments, speculation, and "consider also" suggestions are not allowed. Raising no objections is a valid result.
 - **Implementer** carries out the spec exactly: no refactors, no side cleanups, no new dependencies. It runs verification and gets 3 attempts to make it pass.
 - **Reviewer** reviews the diff against the spec, not the whole repo. It reports at most 6 findings, each rated `blocker`, `should-fix`, or `nit`, with a `file:line`. Nits never trigger a fix.
@@ -108,6 +109,7 @@ litecode/
 agents/
   lc-triage.md
   lc-designer.md
+  lc-designer-hard.md
   lc-adversary.md
   lc-implementer.md
   lc-reviewer.md

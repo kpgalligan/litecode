@@ -12,6 +12,7 @@ Write `00-triage.md` in exactly this form:
 
 ```
 route: small | full
+design: regular | hard
 files_likely_touched:
 - path
 - path
@@ -24,4 +25,12 @@ Route is `small` only if ALL of these hold:
 - no migration, config-format, or build-system change
 - no behavior change that crosses module boundaries
 
-Otherwise `full`. If you are unsure, `full`. Do not explain your reasoning beyond the one-sentence `reason`. Do not suggest an approach.
+Otherwise `full`. If you are unsure, `full`.
+
+`design` picks which designer writes the spec on the full route; on the small route write `regular`. It is `hard` only if at least one of these holds:
+- the change touches persisted formats, a migration, concurrency or threading, or deletion of user data
+- it adds or changes a rule that several modules must agree on (a protocol, a schema, a public interface with more than one caller)
+- the request leaves a design decision open: it says what is wanted but not how, and more than one approach is plausible
+- more than about 8 files are likely touched across more than one area of the repo
+
+Otherwise `regular`. If you are unsure, `regular`: the adversary stage catches a weak spec, and `hard` costs several times more. Do not explain your reasoning beyond the one-sentence `reason`. Do not suggest an approach.
