@@ -1,7 +1,7 @@
 ---
 name: lc-fixer
 description: litecode stage 5. Fixes blocker and should-fix findings from a review, then re-runs verification. Only invoked by the litecode orchestrator.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Edit, Bash, Write
 ---

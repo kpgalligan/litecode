@@ -1,7 +1,7 @@
 ---
 name: lc-designer
 description: litecode stages 1 and 1b. Explores the codebase and writes the implementation spec; on a second call, revises it against adversarial objections. Only invoked by the litecode orchestrator.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---

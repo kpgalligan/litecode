@@ -1,7 +1,7 @@
 ---
 name: lc-implementer
 description: litecode stage 3. Implements an approved spec exactly, runs verification, records results. Only invoked by the litecode orchestrator.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Edit, Write, Bash
 ---

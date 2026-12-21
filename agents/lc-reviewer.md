@@ -1,7 +1,7 @@
 ---
 name: lc-reviewer
 description: litecode stage 4. Reviews an implementation diff against its spec and verification results. Only invoked by the litecode orchestrator.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Grep, Bash, Write
 ---
