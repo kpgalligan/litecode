@@ -4,6 +4,10 @@ A Claude Code skill that runs a sequential coding pipeline for features, refacto
 
 **Note:** This is the skill I currently use. I'm not claiming it's the best approach, and I change it periodically. But somebody wanted to see it.
 
+[![Watch the litecode video on YouTube](https://img.youtube.com/vi/WPHPsiMLjnc/hqdefault.jpg)](https://www.youtube.com/watch?v=WPHPsiMLjnc)
+
+[Watch the 3-minute video](https://www.youtube.com/watch?v=WPHPsiMLjnc): what litecode is, how a run works, and the analytics report.
+
 It runs one subagent at a time in a fixed order. Each stage has a pinned model, a set effort level, and a narrow job. Stages pass work to each other through files on disk, not through shared context. The orchestrator (the main Claude session) only dispatches stages and checks stop conditions. It never reads source code itself.
 
 ```
